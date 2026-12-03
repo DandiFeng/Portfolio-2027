@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dandi Feng — Home (V2)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+h1,h2,h3,p{margin:0}
+/* ---- Design tokens (one system; light is default, dark swaps values) ---- */
+.dc-theme{
+  --font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fs-xs: 12px; --fs-sm: 14px; --fs-base: 16px; --fs-md: 18px; --fs-lg: 22px; --fs-xl: 28px;
+  --fs-2xl: clamp(32px, 4vw, 44px); --fs-display: clamp(64px, 11vw, 168px);
+  --lh: 1.6; --lh-tight: 1.1; --tracking-tight: -0.03em; --tracking-label: 0.14em;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
+  --space-section: clamp(72px, 10vw, 128px); --gutter: clamp(20px, 3vw, 44px); --container: 1040px;
+  --radius-sm: 8px; --radius-md: 16px; --radius-lg: 24px; --radius-pill: 999px;
+  --tap: 44px; --duration: 200ms;
+  --on-accent-muted: #4a4a4a;
+}
+.theme-light{
+  --bg: #ffffff; --surface: #ffffff; --surface-alt: #f3f3f3;
+  --text: #212121; --text-muted: #555555; --border: #e0e0e0; --border-strong: #8a8a8a;
+  --primary: #4e68f2; --primary-hover: #3550d6; --on-primary: #ffffff; --primary-text: #3550d6;
+  --primary-soft: #e3e8fd; --on-primary-soft: #2a3fb0;
+  --accent: #fde067; --on-accent: #212121;
+  --focus: #3550d6; --hover-bg: #f3f3f3;
+  --shadow-sm: 0 1px 2px rgba(33,33,33,0.06), 0 6px 20px rgba(33,33,33,0.06);
+}
+.theme-dark{
+  --bg: #161616; --surface: #1f1f1f; --surface-alt: #262626;
+  --text: #f3f3f3; --text-muted: #b5b5b5; --border: #363636; --border-strong: #8a8a8a;
+  --primary: #4e68f2; --primary-hover: #3550d6; --on-primary: #ffffff; --primary-text: #a3b1fb;
+  --primary-soft: #26305e; --on-primary-soft: #d3d9fd;
+  --accent: #fde067; --on-accent: #212121;
+  --focus: #fde067; --hover-bg: #262626;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.4), 0 6px 20px rgba(0,0,0,0.35);
+}
+/* ---- Interaction states ---- */
+.dc-theme a, .dc-theme button{transition: color var(--duration) ease, background-color var(--duration) ease, border-color var(--duration) ease; cursor: pointer}
+.dc-theme :focus-visible{outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px}
+.nav-link:hover{color: var(--text) !important; background: var(--hover-bg)}
+.btn-primary:hover{background: var(--primary-hover) !important}
+.btn-outline:hover{background: var(--hover-bg) !important; border-color: var(--text) !important}
+.text-link:hover{color: var(--primary-text) !important}
+.cover-link:hover{border-color: var(--border-strong) !important}
+.row-link:hover{background: var(--hover-bg)}
+.skip-link{position: absolute; left: var(--gutter); top: -100px; z-index: 20}
+.skip-link:focus{top: 12px}
+@keyframes scroll-wheel{0%{transform: translateY(0); opacity: 0}15%{opacity: 1}70%{transform: translateY(12px); opacity: 0}100%{transform: translateY(12px); opacity: 0}}
+@keyframes scroll-nudge{0%,100%{transform: translateY(0)}50%{transform: translateY(4px)}}
+.scroll-mouse{animation: scroll-nudge 2s ease-in-out infinite}
+.scroll-wheel{animation: scroll-wheel 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite}
+.contact-card > :not(.decor){position: relative; z-index: 1}
+.btn-on-accent:hover{background: rgba(33,33,33,0.08) !important}
+.text-link:hover .scroll-mouse{border-color: var(--primary) !important}
+@media (prefers-reduced-motion: reduce){.dc-theme *{transition: none !important; scroll-behavior: auto !important; animation: none !important}}
+</style>
+</helmet>
+<div class="{{themeClass}}" style="position: relative; font-family: var(--font); font-size: var(--fs-base); line-height: var(--lh); color: var(--text); background: var(--bg)">
+
+<a href="#work" class="skip-link btn-primary" style="display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 var(--space-5); background: var(--primary); color: var(--on-primary); border-radius: var(--radius-pill); text-decoration: none; font-weight: 600; font-size: var(--fs-sm)">Skip to content</a>
+
+<!-- NAV -->
+<header style="position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--border)">
+<nav aria-label="Main" style="padding: var(--space-3) var(--gutter); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3)">
+<a href="#top" aria-label="Dandi Feng, home" style="display: flex; align-items: center; gap: var(--space-3); min-height: var(--tap); text-decoration: none; color: var(--text)">
+<img src="/_blob/a1578f119bc9b51989d689c29721e90e" alt="" style="height: 34px; width: auto; display: block">
+<span style="font-size: var(--fs-sm); font-weight: 700; letter-spacing: var(--tracking-label)">DANDI FENG</span>
+</a>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-1)">
+<a href="#work" class="nav-link" style="display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 var(--space-3); border-radius: var(--radius-sm); color: var(--text-muted); text-decoration: none; font-size: var(--fs-sm); font-weight: 500">Work</a>
+<a href="#about" class="nav-link" style="display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 var(--space-3); border-radius: var(--radius-sm); color: var(--text-muted); text-decoration: none; font-size: var(--fs-sm); font-weight: 500">About</a>
+<a href="#publications" class="nav-link" style="display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 var(--space-3); border-radius: var(--radius-sm); color: var(--text-muted); text-decoration: none; font-size: var(--fs-sm); font-weight: 500">Publications</a>
+<a href="#contact" class="nav-link" style="display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 var(--space-3); border-radius: var(--radius-sm); color: var(--text-muted); text-decoration: none; font-size: var(--fs-sm); font-weight: 500">Get in touch</a>
+</div>
+</nav>
+</header>
+
+
+
+<!-- FOOTER -->
+<footer style="border-top: 1px solid var(--border)">
+
+</footer><main>
+<!-- HERO -->
+
+
+<!-- RECENT PROJECTS -->
+<section id="top" style="position: relative; overflow: hidden; border-bottom: 1px solid var(--border)">
+<div style="position: absolute; right: -180px; top: 80px; width: 560px; height: 560px; border-radius: 50%; border: 1px solid var(--border)" aria-hidden="true"></div>
+<div style="position: absolute; right: 140px; top: 520px; width: 24px; height: 24px; border-radius: 50%; background: var(--accent)" aria-hidden="true"></div>
+<div style="position: relative; padding: var(--space-section) var(--gutter) var(--space-8); display: flex; flex-direction: column; gap: var(--space-6)">
+<sc-if value="{{ headingBold }}" hint-placeholder-val="{{ true }}">
+<h1 style="font-weight: 700; font-size: var(--fs-display); line-height: 0.9; letter-spacing: -0.045em">DANDI<br>FENG<span style="color: var(--primary)">.</span></h1>
+</sc-if>
+<sc-if value="{{ headingScript }}" hint-placeholder-val="{{ false }}">
+<h1 style="font-family: 'Dancing Script', cursive; font-weight: 700; font-size: clamp(72px, 11vw, 176px); line-height: 1.05; letter-spacing: 0; padding-bottom: 0.08em">Dandi Feng<span style="color: var(--primary)">.</span></h1>
+</sc-if>
+<p style="max-width: 620px; font-size: var(--fs-md); color: var(--text-muted); width: 654px">California-based Product Researcher and Designer building digital experiences for highly regulated industries such as Aviation, Legal, and Tax &amp; Accounting.<br>I help teams build user-centered, scalable, and future-ready solutions.</p>
+<div style="width: 48px; height: 1px; background: var(--border-strong)" aria-hidden="true"></div>
+<div style="display: flex; flex-direction: column; gap: var(--space-3)">
+<span style="font-size: var(--fs-xs); font-weight: 600; letter-spacing: var(--tracking-label); color: var(--text-muted)">IMPACT HIGHLIGHTS</span>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-7)">
+<a href="CaseStudy.dc.html" class="text-link" style="display: flex; align-items: baseline; gap: var(--space-3); min-height: var(--tap); color: var(--text); text-decoration: none"><span style="font-weight: 700; font-size: var(--fs-xl); letter-spacing: var(--tracking-tight)">80%</span><span style="font-size: var(--fs-sm); color: var(--text-muted)">customer willingness to pay ↗</span></a>
+
+<a href="CaseStudy3.dc.html" class="text-link" style="display: flex; align-items: baseline; gap: var(--space-3); min-height: var(--tap); color: var(--text); text-decoration: none"><span style="font-weight: 700; font-size: var(--fs-xl); letter-spacing: var(--tracking-tight)">10.3 million</span><span style="font-size: var(--fs-sm); color: var(--text-muted)">people served annually ↗</span></a>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-3)">
+<a href="https://www.linkedin.com/in/dandi-feng/" target="_blank" rel="noopener noreferrer" class="btn-primary" style="display: inline-flex; align-items: center; gap: var(--space-2); min-height: 48px; padding: 0 var(--space-5); background: var(--primary); color: var(--on-primary); border-radius: var(--radius-pill); text-decoration: none; font-weight: 600; font-size: var(--fs-sm)">LinkedIn<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap"> (opens in a new tab)</span></a>
+<a href="mailto:dandi21.feng@gmail.com" class="btn-outline" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--space-5); border: 1.5px solid var(--border-strong); color: var(--text); border-radius: var(--radius-pill); text-decoration: none; font-weight: 600; font-size: var(--fs-sm)">Email</a>
+<a href="https://docs.google.com/document/d/1evZKmGVyFWbuQMcW8KkfIA6QyDSdiEsQMCGiGD0rIiU/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-outline" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--space-5); border: 1.5px solid var(--border-strong); color: var(--text); border-radius: var(--radius-pill); text-decoration: none; font-weight: 600; font-size: var(--fs-sm)">Resume<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap"> (opens in a new tab)</span></a>
+</div>
+<div style="display: flex; justify-content: center; align-items: center; width: 100%; padding-top: var(--space-6)">
+
+<a href="#work" class="text-link" style="display: flex; flex-direction: column; align-items: center; gap: var(--space-2); color: var(--text-muted); text-decoration: none; font-size: var(--fs-xs); letter-spacing: 0.2em; text-align: center; justify-content: center; min-height: var(--tap); min-width: var(--tap)">SCROLL
+<span class="scroll-mouse" style="width: 20px; height: 32px; border: 1.5px solid var(--border-strong); border-radius: 12px; display: flex; justify-content: center; padding-top: 6px; box-sizing: border-box" aria-hidden="true"><span class="scroll-wheel" style="width: 4px; height: 6px; border-radius: 2px; background: var(--primary)"></span></span></a>
+
+</div>
+</div>
+</section><section id="work" aria-labelledby="work-h" style="border-bottom: 1px solid var(--border)">
+<div style="max-width: var(--container); margin: 0 auto; padding: var(--space-section) var(--space-5); display: flex; flex-direction: column; gap: clamp(56px, 8vw, 96px)">
+<div style="display: flex; flex-direction: column; gap: var(--space-2)">
+
+<h2 id="work-h" style="font-weight: 600; font-size: var(--fs-2xl); letter-spacing: var(--tracking-tight); line-height: var(--lh-tight)">Work</h2>
+</div>
+
+<article style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-6) var(--space-8)">
+<a href="CaseStudy.dc.html" class="cover-link" aria-label="Open case study: Review Ready, generative AI for tax" style="flex: 1 1 400px; min-width: 0; aspect-ratio: 16 / 9; background: var(--primary); border: 1px solid var(--primary); border-radius: var(--radius-md); display: block; overflow: hidden; text-decoration: none">
+<img src="/_blob/79f79722112d4835b2af2d468022c6ed" alt="Review Ready shown on a laptop: a W-2 tax form open in the automated tax preparation workflow" style="display: block; width: 100%; height: 100%; object-fit: cover">
+</a>
+<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-4)">
+<span style="font-size: var(--fs-xs); font-weight: 600; letter-spacing: var(--tracking-label); color: var(--text-muted)">UX Research, Measurement&nbsp;<span style="letter-spacing: 1.68px">·&nbsp;</span>Thomson Reuters</span>
+<h3 style="font-weight: 600; font-size: var(--fs-xl); line-height: 1.25; letter-spacing: -0.01em; position: relative">Leading customer research and measurement to inform the next-gen Tax Automation solutions</h3>
+<p style="font-size: var(--fs-base); color: var(--text-muted)">Planned and led user testing and customer advisory panels throughout discovery, Alpha, and Beta. Insights propelled the reimagination of a faster tax preparation workflow, significantly increasing customers' willingness-to-pay and Thomson Reuters' competitive advantage.&nbsp;</p>
+<a href="CaseStudy.dc.html" class="text-link" style="align-self: flex-start; display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap); color: var(--text); text-decoration: none; font-size: var(--fs-sm); font-weight: 600">Show more <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+</article>
+
+<article style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-6) var(--space-8)">
+<a href="CaseStudy2.dc.html" class="cover-link" aria-label="Open case study: Thomson Reuters community forum" style="flex: 1 1 400px; min-width: 0; aspect-ratio: 16 / 9; background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--radius-md); display: block; overflow: hidden; text-decoration: none">
+<img src="/_blob/9b509399654dfb9d8842bfb808bbc678" alt="Thomson Reuters community forum shown on a phone: a #TRLive post and the forum thread list" style="display: block; width: 100%; height: 100%; object-fit: cover">
+</a>
+<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-4)">
+<span style="font-size: var(--fs-xs); font-weight: 600; letter-spacing: var(--tracking-label); color: var(--text-muted)">UX Research, Product Design, Product Marketing · Thomson Reuters</span>
+<h3 style="font-weight: 600; font-size: var(--fs-xl); line-height: 1.25; letter-spacing: -0.01em">Driving growths through gamification inside product communities</h3>
+<div style="font-size: var(--fs-base); color: var(--text-muted)"><div><span style="color: var(--text-muted); font-size: var(--fs-base); font-family: var(--font)">Uncovered how people interact and the psychology behind their engagements&nbsp;</span>inside product communities<span style="color: var(--text-muted); font-size: var(--fs-base); font-family: var(--font)">. I verified the user need for professional peer-support and recommended implementing gamification techniques to drive engagement, trust, and cross-selling opportunities.&nbsp;</span></div></div>
+<a href="CaseStudy2.dc.html" class="text-link" style="align-self: flex-start; display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap); color: var(--text); text-decoration: none; font-size: var(--fs-sm); font-weight: 600">Show more <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+</article>
+
+<article style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-6) var(--space-8)">
+<a href="CaseStudy3.dc.html" class="cover-link" aria-label="Open case study: Porter Airlines website" style="flex: 1 1 400px; min-width: 0; aspect-ratio: 16 / 9; background: var(--accent); border: 1px solid var(--accent); border-radius: var(--radius-md); display: block; overflow: hidden; text-decoration: none">
+<img src="/_blob/27874fc2b52713da4173acb2b98bf9b4" alt="Porter Airlines homepage shown on a laptop: Travel Tuesday Sale banner and flight search" style="display: block; width: 100%; height: 100%; object-fit: cover">
+</a>
+<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-4)">
+<span style="font-size: var(--fs-xs); font-weight: 600; letter-spacing: var(--tracking-label); color: var(--text-muted)">Product Design, Product Management · Porter Airlines</span>
+<h3 style="font-weight: 600; font-size: var(--fs-xl); line-height: 1.25; letter-spacing: -0.01em">Designing an easy-to-use flight claims tool</h3>
+<p style="font-size: var(--fs-base); color: var(--text-muted)">Designed and developed an online claims tool to provide communication, care, rebooking, and financial compensation for eligible damaged baggage, flight disruptions, denied boarding, and tarmac delays. Streamlined the Claims digital experience to limit operating costs and improve customer satisfaction.</p>
+<a href="CaseStudy3.dc.html" class="text-link" style="align-self: flex-start; display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap); color: var(--text); text-decoration: none; font-size: var(--fs-sm); font-weight: 600">Show more <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+</article>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" aria-labelledby="about-h" style="background: var(--surface-alt); padding: var(--space-section) max(var(--space-5), calc((100% - var(--container)) / 2 + var(--space-5))); display: flex; flex-wrap: wrap; gap: var(--space-6) var(--space-8)">
+<div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-2)">
+
+<h2 id="about-h" style="font-weight: 600; font-size: var(--fs-2xl); line-height: var(--lh-tight); letter-spacing: var(--tracking-tight)">Philosophy</h2>
+</div>
+<div style="flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-6)">
+<p style="font-size: var(--fs-md); color: var(--text)">The way I design and conduct research is deeply rooted in curiosity and my training in Human Factors, HCI, and Product Marketing. I care about understanding people’s Jobs-To-Be-Done, frictions, and behaviours before moving into designing systems and interfaces that make complex workflows feel simple.</p>
+<p style="font-size: var(--fs-md); color: var(--text)">I am adaptive and have welcomed AI to speed up my work, but my roots stay grounded in science and evidence.</p>
+<dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border)">
+<div style="padding: var(--space-5) var(--space-4) var(--space-5) 0; display: flex; flex-direction: column; gap: var(--space-1)"><dt style="font-size: var(--fs-xs); font-weight: 600; letter-spacing: var(--tracking-label); color: var(--text-muted)">BASED IN</dt><dd style="margin: 0; font-weight: 600">San Diego, California</dd></div>
+
+<div style="padding: var(--space-5) 0; display: flex; flex-direction: column; gap: var(--space-1)"><dt style="font-size: var(--fs-xs); font-weight: 600; letter-spacing: var(--tracking-label); color: var(--text-muted)">FOCUS</dt><dd style="margin: 0; font-weight: 600">Complex workflows · Agentic experiences · Accessible digital experiences · Tech for good</dd></div>
+</dl>
+</div><section aria-labelledby="skills-h" style="max-width: var(--container); margin: 0 auto; padding: var(--space-section) var(--space-5); display: flex; flex-direction: column; gap: var(--space-7); padding-top: 0px; padding-bottom: 80px; width: 1115px">
+<div style="display: flex; flex-direction: column; gap: var(--space-2)">
+
+
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: var(--space-5)">
+<sc-for list="{{skills}}" as="s" hint-placeholder-count="3">
+<div style="border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-3); background: var(--surface)">
+<span style="font-size: var(--fs-sm); font-weight: 700; color: var(--primary-text); letter-spacing: 0.1em">{{s.num}}</span>
+<h3 style="font-weight: 600; font-size: var(--fs-lg)">{{s.title}}</h3>
+<p style="font-size: var(--fs-base); color: var(--text-muted)">{{s.desc}}</p>
+<ul aria-label="Tools and methods" style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-2)">
+<sc-for list="{{s.tools}}" as="t" hint-placeholder-count="3">
+<li style="font-size: var(--fs-xs); padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill); background: var(--surface-alt); color: var(--text)">{{t}}</li>
+</sc-for>
+</ul>
+</div>
+</sc-for>
+</div>
+</section>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" aria-labelledby="exp-h" style="background: var(--surface-alt)">
+
+</section>
+
+<!-- SKILLS -->
+
+
+<!-- TESTIMONIALS -->
+
+
+<!-- PUBLICATIONS & PRESENTATIONS -->
+<section id="publications" aria-labelledby="pubs-h" style="border-top: 1px solid var(--border)">
+<div style="max-width: var(--container); margin: 0 auto; padding: var(--space-section) var(--space-5); display: flex; flex-direction: column; gap: var(--space-6)">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--space-5)">
+<div style="display: flex; flex-direction: column; gap: var(--space-2)">
+<span style="font-size: var(--fs-xs); font-weight: 600; letter-spacing: var(--tracking-label); color: var(--text-muted)">PUBLICATIONS &amp; PRESENTATIONS</span>
+<h2 id="pubs-h" style="font-weight: 600; font-size: var(--fs-2xl); letter-spacing: var(--tracking-tight); line-height: var(--lh-tight)">Writing &amp; speaking</h2>
+</div>
+<div role="group" aria-label="Filter by type" style="display: flex; flex-wrap: wrap; gap: var(--space-1); background: var(--surface-alt); padding: var(--space-1); border-radius: var(--radius-pill)">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="3">
+<button type="button" onClick="{{f.pick}}" aria-pressed="{{f.pressed}}" style="min-height: var(--tap); padding: 0 var(--space-4); border: 0; border-radius: var(--radius-pill); font-family: var(--font); font-weight: 600; font-size: var(--fs-sm); background: {{f.bg}}; color: {{f.fg}}">{{f.label}}</button>
+</sc-for>
+</div>
+</div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; border-bottom: 1px solid var(--border)">
+<sc-for list="{{pubs}}" as="it" hint-placeholder-count="5">
+<li style="border-top: 1px solid var(--border)">
+<sc-if value="{{ it.hasUrl }}" hint-placeholder-val="{{ true }}">
+<a href="{{it.url}}" target="{{it.target}}" rel="noopener noreferrer" class="row-link" style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-6); padding: var(--space-5) var(--space-2); text-decoration: none; color: var(--text)">
+<span style="flex: 0 0 88px; font-size: var(--fs-sm); font-weight: 600; color: var(--text-muted)">{{it.year}}</span>
+<span style="flex: 0 0 128px"><span style="font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill); background: {{it.badgeBg}}; color: {{it.badgeFg}}">{{it.kind}}</span></span>
+<span style="flex: 999 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="font-weight: 600; font-size: var(--fs-md)">{{it.title}}</span>
+<span style="font-size: var(--fs-sm); color: var(--text-muted)">{{it.venue}}</span>
+</span>
+<span style="flex: 0 0 auto; display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--fs-sm); font-weight: 600; color: var(--primary-text)">{{it.cta}} ↗</span>
+</a>
+</sc-if>
+<sc-if value="{{ it.noUrl }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-6); padding: var(--space-5) var(--space-2); color: var(--text)">
+<span style="flex: 0 0 88px; font-size: var(--fs-sm); font-weight: 600; color: var(--text-muted)">{{it.year}}</span>
+<span style="flex: 0 0 128px"><span style="font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill); background: {{it.badgeBg}}; color: {{it.badgeFg}}">{{it.kind}}</span></span>
+<span style="flex: 999 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="font-weight: 600; font-size: var(--fs-md)">{{it.title}}</span>
+<span style="font-size: var(--fs-sm); color: var(--text-muted)">{{it.venue}}</span>
+</span>
+</div>
+</sc-if>
+</li>
+</sc-for>
+</ul>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" aria-labelledby="contact-h" style="padding: 0 var(--space-5) var(--space-section)">
+<div class="contact-card" style="position: relative; overflow: hidden; max-width: var(--container); margin: 0 auto; background: var(--accent); color: var(--on-accent); border-radius: var(--radius-lg); padding: clamp(48px, 8vw, 96px) var(--space-5); display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--space-4)">
+<span class="decor" aria-hidden="true" style="position: absolute; left: 0; top: 34%; width: 16%; height: 3px; background: var(--primary)"></span>
+<span class="decor" aria-hidden="true" style="position: absolute; left: 16%; top: 34%; width: 22px; height: 22px; margin: -10px 0 0 -11px; border-radius: 50%; background: var(--primary)"></span>
+<span class="decor" aria-hidden="true" style="position: absolute; right: 12%; top: 0; width: 4px; height: 26%; background: var(--primary)"></span>
+<span class="decor" aria-hidden="true" style="position: absolute; right: 12%; top: 26%; width: 56px; height: 56px; margin: -6px -26px 0 0; border-radius: 50%; background: var(--primary)"></span>
+<span class="decor" aria-hidden="true" style="position: absolute; right: -60px; bottom: -70px; width: 220px; height: 220px; border-radius: 50%; border: 3px solid var(--on-accent)"></span>
+<span class="decor" aria-hidden="true" style="position: absolute; left: -50px; bottom: -50px; width: 140px; height: 140px; border-radius: 50%; border: 3px solid var(--on-accent); opacity: 0.35"></span>
+<span style="font-size: var(--fs-xs); font-weight: 600; letter-spacing: var(--tracking-label); color: var(--on-accent-muted)">CONTACT</span>
+<h2 id="contact-h" style="font-weight: 700; font-size: clamp(36px, 5vw, 56px); line-height: 1.05; letter-spacing: var(--tracking-tight); color: var(--on-accent)">Let’s build something clear<span style="color: var(--primary)">.</span></h2>
+<p style="font-size: var(--fs-md); color: var(--on-accent-muted); max-width: 520px">Hiring, collaborating, or planning an event? I’d love to hear about it.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); margin-top: var(--space-3)">
+<a href="mailto:dandi21.feng@gmail.com" class="btn-primary" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--space-5); background: var(--primary); color: var(--on-primary); border-radius: var(--radius-pill); text-decoration: none; font-weight: 600; font-size: var(--fs-sm)">dandi21.feng@gmail.com</a>
+<a href="https://www.linkedin.com/in/dandi-feng/" target="_blank" rel="noopener noreferrer" class="btn-on-accent" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--space-5); border: 1.5px solid var(--on-accent); color: var(--on-accent); border-radius: var(--radius-pill); text-decoration: none; font-weight: 600; font-size: var(--fs-sm)">LinkedIn</a>
+<a href="#" class="btn-on-accent" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--space-5); border: 1.5px solid var(--on-accent); color: var(--on-accent); border-radius: var(--radius-pill); text-decoration: none; font-weight: 600; font-size: var(--fs-sm)">Medium</a>
+</div>
+</div>
+</section>
+</main>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["light","dark"],"default":"light"},"heading":{"editor":"enum","options":["bold","script"],"default":"bold"},"$preview":{"width":1440,"height":7000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { filter: 'all' };
+  }
+  renderVals() {
+    const mode = this.props.mode ?? 'light';
+    const filter = this.state.filter;
+    const filters = [
+      { id: 'all', label: 'All' },
+      { id: 'pub', label: 'Publications' },
+      { id: 'talk', label: 'Presentations' }
+    ].map((f) => {
+      const on = f.id === filter;
+      return {
+        label: f.label,
+        pressed: on ? 'true' : 'false',
+        bg: on ? 'var(--text)' : 'transparent',
+        fg: on ? 'var(--bg)' : 'var(--text)',
+        pick: () => this.setState({ filter: f.id })
+      };
+    });
+    const allPubs = [
+      { type: 'talk', kind: 'Program', year: '2025–2026', title: 'New Frontier: Gen AI for UX Research Learning Program', venue: 'Thomson Reuters', cta: 'Please reach out', url: 'mailto:dandi21.feng@gmail.com' },
+      { type: 'talk', kind: 'Teaching', year: '2025', title: '1:1 Mentorship sessions', venue: 'ADPList · Worldwide', cta: 'Read', url: 'https://adplist.org/mentors/dandi-feng' },
+      { type: 'talk', kind: 'Teaching', year: '2022–2024', title: 'UX/UI Course Certification', venue: 'BrainStation · Remote, Worldwide', cta: 'Read', url: 'https://brainstation.io/course/online/product-design' },
+      { type: 'pub', kind: 'Article', year: '2023', title: 'Understanding Older Adults’ Safety Perceptions and Risk Mitigation Strategies when Accessing Online Services', venue: 'HCI International Conference, HCII 2023 · Copenhagen, Denmark', cta: 'Read', url: 'https://dl.acm.org/doi/10.1007/978-3-031-35822-7_31' },
+      { type: 'talk', kind: 'Podcast', year: '2021', title: 'Ep 12. HFIG Talks… Early Career Experiences in UX: Part 1', venue: 'Human Factors Interest Group · Toronto, Canada', cta: 'Listen', url: 'https://open.spotify.com/episode/3KZB521KMIdjyykaBoV4MR?si=Yp7iHCCgTUKDC_9zTuTbWg' },
+      { type: 'pub', kind: 'Article', year: '2022', title: 'Closing the voice gap: a better future for workers and employers', venue: 'Ontario Assembly on Workplace Democracy', cta: 'Read', url: 'https://www.cirhr.utoronto.ca/sites/www.cirhr.utoronto.ca/files/OAWD%20Final%20Report%20-%20Dec%202022.pdf' },
+      { type: 'talk', kind: 'Presentation', year: '2022', title: 'Experimentation', venue: 'Hyper Island · Stockholm, Sweden', cta: '', url: '' },
+      { type: 'pub', kind: 'Article', year: '2021', title: 'How Porter used Fable to advance accessibility', venue: 'Fable and Porter Airlines', cta: 'Read', url: 'https://makeitfable.com/porter-airlines-accessibility-case-study/' },
+      { type: 'pub', kind: 'Article', year: '2020', title: 'Accessible Web Design', venue: 'World IA Day · Toronto, Canada', cta: 'Slides', url: 'https://www.worldiaday.org/people/dandi-feng' }
+    ];
+    const pubs = allPubs
+      .filter((p) => filter === 'all' || p.type === filter)
+      .map((p) => ({
+        ...p,
+        hasUrl: !!p.url,
+        noUrl: !p.url,
+        target: p.url && p.url.indexOf('mailto:') === 0 ? '_self' : '_blank',
+        badgeBg: p.type === 'pub' ? 'var(--primary-soft)' : 'var(--accent)',
+        badgeFg: p.type === 'pub' ? 'var(--on-primary-soft)' : 'var(--on-accent)'
+      }));
+    return {
+      themeClass: 'dc-theme theme-' + (mode === 'dark' ? 'dark' : 'light'),
+      headingBold: (this.props.heading ?? 'bold') !== 'script',
+      headingScript: (this.props.heading ?? 'bold') === 'script',
+      filters,
+      pubs,
+      jobs: [
+        { years: '[20XX] — NOW', role: '[Role]', company: '[Company]' },
+        { years: '[20XX] — [20XX]', role: '[Role]', company: '[Company]' },
+        { years: '[20XX] — [20XX]', role: '[Role]', company: '[Company]' },
+        { years: '[20XX] — [20XX]', role: '[Degree or program]', company: '[School]' }
+      ],
+      skills: [
+        { num: '01', title: 'Understand', desc: 'Frame the right questions, then use interviews, market research and usability testing to find the real problem before solving it.', tools: ['Research question framing', 'In-depth interviews', 'Market research', 'Usability testing', 'JTBD', 'VoC', 'Journey mapping'] },
+        { num: '02', title: 'Create', desc: 'Turn insights into rapid prototypes, explored with the team and validated with real users in Beta.', tools: ['Rapid prototyping', 'Claude / Figma', 'Beta testing'] },
+        { num: '03', title: 'Scale', desc: 'Design systems, accessibility and privacy standards, and metrics with feedback loops that keep products improving after launch.', tools: ['Design systems', 'WCAG', 'GDPR', 'Metrics', 'Feedback loops'] }
+      ],
+      quotes: [
+        '[A short quote from a manager or teammate about working with Dandi.]',
+        '[A short quote from a manager or teammate about working with Dandi.]',
+        '[A short quote from a manager or teammate about working with Dandi.]'
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

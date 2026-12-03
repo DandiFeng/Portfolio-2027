@@ -1,0 +1,70 @@
+name: Build & deploy password-protected portfolio
+
+# Run it from the Actions tab ("Run workflow"), or automatically on pushes to main.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Require the site password secret
+        env:
+          STATICRYPT_PASSWORD: ${{ secrets.STATICRYPT_PASSWORD }}
+        run: |
+          if [ -z "$STATICRYPT_PASSWORD" ]; then
+            echo "::error::Add a repository secret named STATICRYPT_PASSWORD (Settings → Secrets and variables → Actions). Nothing was published."
+            exit 1
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install export and encryption tools
+        run: |
+          npm install --no-save playwright@1.63.0 staticrypt@3.5.4
+          npx playwright install --with-deps chromium
+
+      - name: Export the canvas design to static pages
+        run: node tools/export.mjs
+
+      - name: Encrypt every page with the password
+        env:
+          STATICRYPT_PASSWORD: ${{ secrets.STATICRYPT_PASSWORD }}
+        run: |
+          npx staticrypt site/*.html -d public -p "$STATICRYPT_PASSWORD" --short --remember 30 \
+            --template-title "Dandi Feng — Portfolio" \
+            --template-instructions "This portfolio is password protected. Enter the password you were given." \
+            --template-button "View portfolio" \
+            --template-color-primary "#4e68f2" \
+            --template-color-secondary "#f3f3f3"
+          printf 'User-agent: *\nDisallow: /\n' > public/robots.txt
+          touch public/.nojekyll
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
